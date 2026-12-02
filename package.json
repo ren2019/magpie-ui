@@ -1,0 +1,46 @@
+{
+  "name": "@magpie-ui/react",
+  "version": "0.1.0",
+  "description": "React components and runtime theming for desktop-style interfaces.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.31.0",
+  "files": ["dist", "LICENSES", "docs/quick-start.md", "docs/adr/0001-react-package-and-host-theming.md", "src/theme/*.css", "src/components/ui/*.css"],
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./styles.css": "./src/theme/theme.css"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @magpie-ui/catalog dev",
+    "build:library": "tsc -p tsconfig.build.json",
+    "build": "pnpm build:library && pnpm --filter @magpie-ui/catalog build",
+    "typecheck": "pnpm build:library && pnpm --filter @magpie-ui/catalog typecheck",
+    "test": "pnpm build && playwright test"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "radix-ui": "^1.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3"
+  }
+}

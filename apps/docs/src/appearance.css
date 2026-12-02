@@ -1,0 +1,64 @@
+.appearance-card {
+  display: block;
+  padding: 0;
+  border-radius: 11px;
+  background: var(--card);
+}
+
+.display-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px 14px;
+  min-height: 55px;
+  padding: 8px 14px;
+}
+.display-option + .display-option { border-top: 1px solid var(--magpie-divider); }
+.display-text > :is(label, span) { display: block; color: var(--foreground); font-size: 13px; font-weight: 620; }
+.display-text p { margin: 2px 0 0; color: var(--muted-foreground); font-size: 11px; }
+.display-option [role="combobox"] { min-width: 112px; height: 29px; padding-inline: 8px; }
+.display-option [role="switch"] { justify-self: end; }
+
+.accent-options, .background-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; }
+.accent-options .accent-button {
+  width: 25px;
+  min-height: 25px;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.accent-button > span {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 13%);
+  color: #fff;
+}
+.accent-button[aria-pressed="true"] > span {
+  outline: 1.5px solid var(--primary);
+  outline-offset: 2px;
+}
+.accent-button:hover > span { box-shadow: inset 0 0 0 1px var(--muted-foreground); }
+.accent-custom[aria-pressed="false"] > span { box-shadow: inset 0 0 0 1px var(--input); color: var(--muted-foreground); }
+.accent-custom[aria-pressed="true"] > span svg { filter: drop-shadow(0 0 2px #131318); }
+
+.background-thumbnail { width: 37px; height: 24px; border-radius: 4px; border: 1px solid var(--border); object-fit: cover; }
+.background-controls .mp-button { min-height: 28px; padding-inline: 9px; }
+
+.dialog-form { display: grid; gap: 8px; margin-top: 14px; }
+.dialog-form [role="alert"] { margin: 0; color: var(--destructive); font-size: 12px; }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.accent-inputs { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 7px; }
+.accent-inputs input[type="color"] { width: 100%; padding: 3px; }
+
+@media (max-width: 460px) {
+  .appearance-intro { align-items: start; }
+  .appearance-intro > button { white-space: normal; }
+  .display-option { padding-inline: 11px; }
+  .display-option:has(.appearance-modes, .accent-options) { grid-template-columns: 1fr; }
+  .appearance-modes, .accent-options { justify-self: start; }
+}

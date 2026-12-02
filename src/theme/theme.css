@@ -1,0 +1,110 @@
+@import "../components/ui/components.css";
+@import "../components/ui/data.css";
+@import "../components/ui/navigation.css";
+@import "../components/ui/forms.css";
+@import "../components/ui/content.css";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --magpie-page-base: #f4f4f6;
+  --magpie-card-base: #ffffff;
+  --magpie-muted-base: #f1f1f4;
+  --magpie-track-base: #e6e6eb;
+  --magpie-panel-base: #f9f9fb;
+  --foreground: #1c1c21;
+  --muted-foreground: #63636b;
+  --border: #e3e3e8;
+  --magpie-divider: #ececf0;
+  --input: #d3d3db;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --magpie-primary-hover-shade: #000000;
+  --magpie-destructive-hover-shade: #000000;
+  --destructive: #af3636;
+  --destructive-foreground: #ffffff;
+  --overlay: rgb(20 22 30 / 34%);
+  --magpie-shadow: 0 12px 36px rgb(20 22 30 / 14%), 0 2px 5px rgb(20 22 30 / 7%);
+  --magpie-segment-shadow: 0 1px 2px rgb(20 22 30 / 14%), 0 0 0 .5px rgb(20 22 30 / 9%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --magpie-page-base: #1a1a1e;
+  --magpie-card-base: #232327;
+  --magpie-muted-base: #2d2d33;
+  --magpie-track-base: #2d2d33;
+  --magpie-panel-base: #1f1f23;
+  --foreground: #ededf1;
+  --muted-foreground: #a1a1aa;
+  --border: #333339;
+  --magpie-divider: #2e2e34;
+  --input: #484850;
+  --primary: #a5b4fc;
+  --primary-foreground: #14142a;
+  --magpie-primary-hover-shade: #ffffff;
+  --magpie-destructive-hover-shade: #ffffff;
+  --destructive: #f28b82;
+  --destructive-foreground: #361817;
+  --overlay: rgb(0 0 0 / 58%);
+  --magpie-shadow: 0 12px 36px rgb(0 0 0 / 48%), 0 2px 5px rgb(0 0 0 / 21%);
+  --magpie-segment-shadow: 0 1px 2px rgb(0 0 0 / 34%), 0 0 0 .5px rgb(255 255 255 / 11%);
+}
+
+:root,
+[data-theme] {
+  --magpie-tint: 0%;
+  --background: color-mix(in srgb, var(--magpie-page-base), var(--primary) var(--magpie-tint));
+  --card: color-mix(in srgb, var(--magpie-card-base), var(--primary) var(--magpie-tint));
+  --muted: color-mix(in srgb, var(--magpie-muted-base), var(--primary) var(--magpie-tint));
+  --magpie-track: color-mix(in srgb, var(--magpie-track-base), var(--primary) var(--magpie-tint));
+  --sidebar: color-mix(in srgb, var(--magpie-panel-base), var(--primary) var(--magpie-tint));
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --card-foreground: var(--foreground);
+  --ring: var(--primary);
+  --accent: color-mix(in srgb, var(--primary) 11%, var(--card));
+  --accent-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--magpie-track);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --magpie-wallpaper: none;
+  --magpie-duration: 140ms;
+  --radius: 0.4375rem;
+}
+
+[data-accent="custom"] {
+  --magpie-tint: 4%;
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--primary);
+}
+
+:root,
+[data-font="system"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-font="serif"] {
+  --font-sans: Charter, "Bitstream Charter", Cambria, Georgia, serif;
+}
+
+[data-font="mono"] {
+  --font-sans: var(--font-mono);
+}
+
+[data-motion="reduced"] {
+  --magpie-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --magpie-duration: 0ms;
+  }
+}
