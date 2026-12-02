@@ -1,10 +1,25 @@
 # Magpie UI
 
-**为桌面风格工作台打造的 React 组件库。** 用紧凑的控件搭建设置页、数据视图和 AI 执行界面。用户可以随时切换浅色和深色、自定义强调色，整套界面一起更新。
+**清亮的桌面应用风格，用在 Web 上。**
+
+Magpie UI 把 yetone 创作的 Magpie 桌面应用风格带到设置页、项目表格和 AI 工作台。细边框和柔和的灰色把内容分得清楚，控件排得紧凑，亮色用来标出选中的项目和主要按钮。 [Magpie 原项目](https://github.com/yetone/magpie) · [作者 yetone](https://github.com/yetone)
 
 [试试组件目录](#运行组件目录) · [接入 React 项目](docs/quick-start.md) · [English](README.md)
 
+![浅色 Data Table 示例，显示两个选中的项目、搜索框和分页控件](docs/screenshots/data-table.png)
+
+在组件目录里切换浅色和深色，再挑一个喜欢的强调色。主要按钮和复选框会一起换色。
+
 ![Magpie UI 的深色外观设置页。左侧是组件导航，右侧可调整颜色模式、强调色、字体和减少动画选项](docs/screenshots/appearance.png)
+
+## 和常见组件库对比
+
+| 项目 | 设计起点 |
+| --- | --- |
+| **Magpie UI** | 桌面应用风格。控件紧凑，边框细，各处用统一的强调色。适合设置面板、项目表格，也能逐步展示 AI 任务的进展。 |
+| shadcn/ui | 默认样式简洁，组件的细节可以按自己的需要改。 [shadcn/ui 简介](https://ui.shadcn.com/docs) |
+| Ant Design | 面向企业应用，提供表单、表格等常用界面的设计参考。 [Ant Design 概览](https://ant.design/docs/spec/overview/) |
+| Material UI | 延续 Google 的 Material Design 风格，按钮、菜单和对话框都有一套统一的样式。 [Material UI 概览](https://mui.com/material-ui/getting-started/) |
 
 ## 运行组件目录
 
@@ -25,8 +40,6 @@ pnpm dev
 
 在侧栏搜索 **Data Table**。选中 **Atlas**，输入 **Studio** 筛选，再清除筛选。Atlas 仍然选中。表格还支持排序和分页，选中状态跟随记录 ID。
 
-![浅色 Data Table 示例，显示两个选中的项目、搜索框和分页控件](docs/screenshots/data-table.png)
-
 ### 查看 AI 任务进度
 
 打开 **Trace**，展开失败步骤看详情，再点 **Retry archive** 查看状态更新。可以搭配 `CodeBlock` 显示输出，用 `MessageScroller` 和 `Attachment` 组织对话与文件，在任务需要补充信息时用 `Questionnaire` 提问。
@@ -43,4 +56,6 @@ pnpm dev
 
 ## 致谢
 
-Magpie UI 的桌面风格和主题源自 Magpie，组件命名沿用 shadcn/ui 目录。 [Magpie v0.1.4838](https://github.com/yetone/magpie/tree/v0.1.4838) · [上游 MIT 许可声明](LICENSES/Magpie-MIT.txt) · [shadcn/ui 组件目录](https://ui.shadcn.com/docs/components#all-components)
+感谢 yetone 和 Magpie 贡献者设计并实现了原版桌面界面。Magpie UI 的浅色、深色配色和强调色源自 Magpie v0.1.4838。 [Magpie 原项目](https://github.com/yetone/magpie) · [作者 yetone](https://github.com/yetone) · [Magpie v0.1.4838](https://github.com/yetone/magpie/tree/v0.1.4838) · [上游 MIT 许可声明](LICENSES/Magpie-MIT.txt)
+
+组件命名沿用 shadcn/ui 目录。 [shadcn/ui 组件目录](https://ui.shadcn.com/docs/components#all-components)

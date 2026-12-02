@@ -1,10 +1,25 @@
 # Magpie UI
 
-**React components for desktop-style workspaces.** Build compact settings pages, data views, and interfaces that show what an AI run is doing. Let users switch between light and dark and pick an accent color for the entire app.
+**A crisp, desktop-app look for the web.**
+
+Magpie UI brings the look of yetone's Magpie desktop app to settings pages, project tables, and AI workspaces. Soft grays, fine borders, and compact controls keep busy screens easy to scan. A bright accent color marks selected items and primary buttons. [Original Magpie project](https://github.com/yetone/magpie) · [yetone on GitHub](https://github.com/yetone)
 
 [Try the catalog](#run-the-catalog) · [Use it in a React app](docs/quick-start.md) · [简体中文](README.zh-CN.md)
 
+![Data Table in light mode with two projects selected, a search field, and pagination](docs/screenshots/data-table.png)
+
+Try the catalog in light or dark, then pick a different accent color. Watch the primary buttons and checkboxes take on the new color.
+
 ![Magpie UI in dark mode with a component sidebar and an Appearance page showing color mode, accent colors, font, and reduced motion](docs/screenshots/appearance.png)
+
+## How it compares
+
+| Project | What you start with |
+| --- | --- |
+| **Magpie UI** | A desktop-app look with compact controls, subtle borders, and a shared accent color. Use it for settings panes, project tables, or views that show what an AI task is doing step by step. |
+| shadcn/ui | Clean defaults and components you can make your own, down to the smallest detail. [shadcn/ui introduction](https://ui.shadcn.com/docs) |
+| Ant Design | Established patterns for business software, including forms and tables. [Ant Design overview](https://ant.design/docs/spec/overview/) |
+| Material UI | The familiar look of Google's Material Design, with its own style for buttons, menus, and dialogs. [Material UI overview](https://mui.com/material-ui/getting-started/) |
 
 ## Run the catalog
 
@@ -25,8 +40,6 @@ The catalog includes 66 components and 79 runnable examples. Each component page
 
 Search for **Data Table** in the sidebar. Select **Atlas**, filter for **Studio**, then clear the filter. Atlas is still selected. The table also supports sorting and pagination, with selection tied to each record's ID.
 
-![Data Table in light mode with two projects selected, a search field, and pagination](docs/screenshots/data-table.png)
-
 ### Follow an AI run
 
 Open **Trace** and expand the failed step to read its details. Click **Retry archive** to see the run update. Pair Trace with `CodeBlock` for output, `MessageScroller` and `Attachment` for conversation, and `Questionnaire` when a task needs an answer.
@@ -43,4 +56,6 @@ The component catalog and Appearance example are available in this checkout. Set
 
 ## Credits
 
-Magpie UI draws its desktop style and theme from Magpie. Component names follow the shadcn/ui catalog. [Magpie v0.1.4838](https://github.com/yetone/magpie/tree/v0.1.4838) · [Upstream MIT notice](LICENSES/Magpie-MIT.txt) · [shadcn/ui components](https://ui.shadcn.com/docs/components#all-components)
+Thanks to yetone and the Magpie contributors for the original desktop interface. Magpie UI adapts the light and dark palettes and accent colors from Magpie v0.1.4838. [Original Magpie project](https://github.com/yetone/magpie) · [yetone on GitHub](https://github.com/yetone) · [Magpie v0.1.4838](https://github.com/yetone/magpie/tree/v0.1.4838) · [Upstream MIT notice](LICENSES/Magpie-MIT.txt)
+
+Component names follow the shadcn/ui catalog. [shadcn/ui components](https://ui.shadcn.com/docs/components#all-components)
