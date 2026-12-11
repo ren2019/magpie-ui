@@ -6,7 +6,7 @@ Magpie UI targets React 19 in modern desktop and mobile browsers. The library ex
 
 ## Distribution
 
-The first release format is an npm-compatible package named `@magpie-ui/react`. Build the package with `pnpm build:library` and create a tarball with `pnpm pack`. The catalog uses the same public imports through the workspace. Its production build consumes the compiled package. The package has no registry release yet. The project license remains open.
+Magpie UI ships as an npm-compatible package named `@magpie-ui/react`. Build the installable tarball with `pnpm build:library` and `pnpm pack`. The catalog uses the same public imports through the workspace. Its production build consumes the compiled package. Magpie UI uses the MIT license. [Quick start](../quick-start.md) · [License](../../LICENSE)
 
 | Entry point | Exports |
 | --- | --- |

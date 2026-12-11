@@ -2,6 +2,11 @@
   "name": "@magpie-ui/react",
   "version": "0.1.0",
   "description": "React components and runtime theming for desktop-style interfaces.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ren2019/magpie-ui.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

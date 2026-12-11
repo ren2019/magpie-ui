@@ -48,11 +48,25 @@ Open **Trace** and expand the failed step to read its details. Click **Retry arc
 
 ## Use Magpie UI in your app
 
-Install the preview tarball in a React 19 app and import the stylesheet once. Use Magpie's theme helpers to apply preferences before the first render. Your app supplies the data and callbacks and decides how to store them. [Quick start](docs/quick-start.md) · [Package and theme reference](docs/adr/0001-react-package-and-host-theming.md)
+Build the preview tarball from your Magpie UI checkout.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:library
+pnpm pack
+```
+
+In your React 19 app directory, install the tarball you already have or use the path printed by `pnpm pack`.
+
+```sh
+pnpm add /path/to/magpie-ui-react-0.1.0.tgz
+```
+
+Import `@magpie-ui/react/styles.css` once in your app entry point. Use Magpie's theme helpers to apply preferences before the first render. Your app supplies the data and callbacks and decides how to store them. [Quick start](docs/quick-start.md) · [Package and theme reference](docs/adr/0001-react-package-and-host-theming.md)
 
 ## Project status
 
-The component catalog and Appearance example are available in this checkout. Settings, Dashboard, Kanban, and other page Blocks are tracked in #4. A standalone Taskcafe frontend will test package adoption in #5. The project license and npm publication are pending. [Page Blocks](https://github.com/ren2019/magpie-ui/issues/4) · [Consumer prototype](https://github.com/ren2019/magpie-ui/issues/5) · [Project handoff (Chinese)](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
+The component catalog, Appearance example, and standalone board prototype are available in this checkout. The prototype exercises card moves and editing with the packaged React components. Settings, Dashboard, Kanban, and other page Blocks are tracked in #4. Magpie UI is MIT licensed. [Page Blocks](https://github.com/ren2019/magpie-ui/issues/4) · [Consumer prototype](examples/taskcafe/) · [License](LICENSE) · [Project handoff (Chinese)](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
 
 ## Credits
 

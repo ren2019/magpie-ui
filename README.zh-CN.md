@@ -48,11 +48,25 @@ pnpm dev
 
 ## 接入 React 项目
 
-在 React 19 项目里安装预览版压缩包，并导入一次样式。用 Magpie 的主题方法在首屏渲染前应用偏好。数据、回调和保存方式由接入项目决定。 [快速开始（英文）](docs/quick-start.md) · [软件包和主题接口](docs/adr/0001-react-package-and-host-theming.md)
+在 Magpie UI 仓库根目录生成预览版安装包。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:library
+pnpm pack
+```
+
+在 React 19 项目目录安装已有的 `.tgz`，或使用 `pnpm pack` 输出的文件路径。
+
+```sh
+pnpm add /path/to/magpie-ui-react-0.1.0.tgz
+```
+
+在项目入口导入一次 `@magpie-ui/react/styles.css`，并用 Magpie 的主题方法在首屏渲染前应用偏好。数据、回调和保存方式由接入项目决定。 [快速开始（英文）](docs/quick-start.md) · [软件包和主题接口](docs/adr/0001-react-package-and-host-theming.md)
 
 ## 项目状态
 
-当前代码包含组件目录和外观设置示例。Settings、Dashboard、Kanban 等页面模板由 #4 跟进，独立的 Taskcafe 前端将在 #5 验证接入。项目许可证和 npm 发布待定。 [页面模板](https://github.com/ren2019/magpie-ui/issues/4) · [接入原型](https://github.com/ren2019/magpie-ui/issues/5) · [项目交接文档](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
+当前代码包含组件目录、外观设置示例和独立看板原型。原型用打包后的 React 组件验证卡片移动和编辑。Settings、Dashboard、Kanban 等页面模板由 #4 跟进。Magpie UI 采用 MIT 许可证。 [页面模板](https://github.com/ren2019/magpie-ui/issues/4) · [接入原型](examples/taskcafe/) · [许可证](LICENSE) · [项目交接文档](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
 
 ## 致谢
 

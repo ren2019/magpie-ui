@@ -2,18 +2,6 @@
 
 Install the Magpie UI preview in a React 19 app and switch between light and dark appearance. Use Node.js 22.12 or later and pnpm 10.
 
-## Get the preview package
-
-Use a supplied `.tgz` package, or build one in a local Magpie UI checkout.
-
-```sh
-pnpm install --frozen-lockfile
-pnpm build:library
-pnpm pack
-```
-
-Keep the path to the tarball printed by `pnpm pack`. The preview is distributed as a tarball.
-
 ## Install in your app
 
 If you need a new React app, create one with Vite.
@@ -23,7 +11,19 @@ pnpm create vite magpie-quick-start --template react-ts --no-interactive
 cd magpie-quick-start
 ```
 
-Run the install command in the app directory. Replace the path with the path to your tarball.
+### Build a tarball from source
+
+If you already have the preview tarball, skip to the install step. Otherwise, run these commands from the Magpie UI repository root and note the path printed by `pnpm pack`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:library
+pnpm pack
+```
+
+### Install the tarball
+
+Run the install command from your app directory. Use the path to your tarball.
 
 ```sh
 pnpm add /path/to/magpie-ui-react-0.1.0.tgz react@19 react-dom@19
