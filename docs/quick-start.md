@@ -21,11 +21,11 @@ npm install @magpie-ui/react react@19 react-dom@19
 
 ### Moving from the local preview
 
-If your app uses a `file:` dependency for the preview, remove it first so the lockfile drops the local archive's integrity hash. Then install the registry version and commit both the manifest and the updated lockfile.
+If pnpm reports `ERR_PNPM_TARBALL_INTEGRITY` after a local preview install, check for a `file:` dependency. If present, remove it first so the lockfile drops the local archive's integrity hash. Then install the registry version and commit both the manifest and the updated lockfile.
 
 ```sh
 pnpm remove @magpie-ui/react
-pnpm add @magpie-ui/react@0.1.0
+pnpm add @magpie-ui/react
 ```
 
 Check that the dependency no longer points to a `.tgz` file. Run `pnpm install --frozen-lockfile` and `pnpm build` in a clean checkout before deleting the old archive.

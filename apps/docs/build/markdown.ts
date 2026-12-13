@@ -17,7 +17,7 @@ function renderIndex() {
     "",
     `> ${packageInfo.name} ${packageInfo.version}. React 19 components for desktop-style interfaces.`,
     "",
-    "- [Quick start](./quick-start.md) Install a preview package and render your first component.",
+    "- [Quick start](./quick-start.md) Install Magpie UI from npm and render your first component.",
     "",
     groups.join("\n\n"),
     "",

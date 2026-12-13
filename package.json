@@ -30,7 +30,9 @@
     "build:library": "tsc -p tsconfig.build.json",
     "build": "pnpm build:library && pnpm --filter @magpie-ui/catalog build",
     "typecheck": "pnpm build:library && pnpm --filter @magpie-ui/catalog typecheck",
-    "test": "pnpm build && playwright test"
+    "test": "pnpm build && playwright test",
+    "pack:release": "node scripts/pack.mjs",
+    "test:consumer": "node scripts/consumer.mjs registry && node scripts/consumer.mjs candidate"
   },
   "peerDependencies": {
     "react": "^19.0.0",
