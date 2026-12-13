@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
 import packageInfo from "../../../package.json" with { type: "json" };
-import { componentGroups } from "../src/content/catalog.ts";
+import { catalogGroups } from "../src/content/catalog.ts";
 import { componentImport, componentMarkdownPath, examplePath } from "../src/content/catalog-entry.ts";
 import type { ComponentDoc } from "../src/content/catalog-entry.ts";
 
 function renderIndex() {
-  const groups = componentGroups.map(({ title, entries }) => [
+  const groups = catalogGroups.map(({ title, entries }) => [
     `## ${title}`,
     "",
     ...entries.map(({ slug, name, description }) => `- [${name}](./${componentMarkdownPath(slug)}) ${description}`),
@@ -61,7 +61,7 @@ export function catalogMarkdown(catalogRoot: URL): Plugin {
     ["llms.txt", renderIndex],
     ["quick-start.md", () => readFileSync(new URL("../../docs/quick-start.md", catalogRoot), "utf8")],
   ]);
-  for (const { entries } of componentGroups) {
+  for (const { entries } of catalogGroups) {
     for (const entry of entries) {
       const path = componentMarkdownPath(entry.slug);
       if (pages.has(path)) throw new Error(`Duplicate component documentation path: ${path}`);

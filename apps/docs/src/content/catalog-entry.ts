@@ -30,12 +30,12 @@ export function examplePath(id: string) {
   return `examples/components/${id}.tsx`;
 }
 
-export function componentImport({ name, symbol = name }: ComponentDoc) {
-  return `import { ${symbol} } from "@magpie-ui/react";`;
+export function componentImport({ name, symbol = name, slug }: ComponentDoc) {
+  return `import { ${symbol} } from "@magpie-ui/react${slug.startsWith("blocks/") ? "/blocks" : ""}";`;
 }
 
 export function componentMarkdownPath(slug: string) {
-  return `components/${slug}.md`;
+  return slug.startsWith("blocks/") ? `${slug}.md` : `components/${slug}.md`;
 }
 
 export function props(rows: readonly [name: string, type: string, defaultValue: string, use: string][]): ApiReference {

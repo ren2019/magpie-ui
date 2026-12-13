@@ -11,10 +11,15 @@ Apps install [`@magpie-ui/react`](https://www.npmjs.com/package/@magpie-ui/react
 | Entry point | Exports |
 | --- | --- |
 | `@magpie-ui/react` | React components and component prop types. |
+| `@magpie-ui/react/blocks` | Page templates and prop types. The host supplies records and handles actions. |
 | `@magpie-ui/react/theme` | Preference types, presets, parsing, and DOM application. |
 | `@magpie-ui/react/styles.css` | Component styles and semantic CSS variables. Import it once. |
 
 The library lives in `src/`. The catalog and its example data live in `apps/docs/`. Radix Primitives handle keyboard navigation, focus, and overlays. The catalog uses compact settings rows and segmented controls from the Magpie design. The library adapts the light and dark palette and accent preset values from Magpie v0.1.4838. [Settings screenshot](https://github.com/yetone/magpie/blob/v0.1.4838/docs/screenshots/font-settings.png) · [Magpie styles](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/app.css) · [Accent presets](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/appearance.js) · [Upstream MIT notice](../../LICENSES/Magpie-MIT.txt)
+
+## Page templates
+
+Blocks live in `src/blocks/` and compose the public React components. Each example owns its mock data. The page layouts and examples are original to Magpie UI and follow the [Magpie design references](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md#blocks). The catalog uses Lucide navigation icons. Blocks include no third-party brand artwork.
 
 ## Theme ownership
 

@@ -44,6 +44,14 @@ pnpm dev
 
 打开 Vite 输出的网址。进入 **Appearance**，切换 **Light** 和 **Dark**，再挑一个强调色。组件目录和预览会一起更新。刷新页面后，你的设置仍然有效。
 
+## 从页面模板开始
+
+打开组件目录中的 **Blocks**，试用 11 个页面模板。在 **Table / Cards / Board** 中选中任务，设置筛选条件，再切换视图。选中项和筛选条件都会保留。通过 **View code** 复制运行中的示例，替换数据和回调。数据保存和业务规则由接入项目决定。
+
+```tsx
+import { SettingsBlock, KanbanBlock, RecordViewsBlock } from "@magpie-ui/react/blocks";
+```
+
 ## 试试这些组件
 
 目录包含 66 个组件和 79 个可运行示例。每页都有导入语句、交互预览和 API 参考。展开 **View code** 后可以复制刚试过的示例，侧栏的 **Agent docs** 提供同一套 Markdown 文档。
@@ -60,7 +68,7 @@ pnpm dev
 
 ## 项目状态
 
-当前代码包含组件目录、外观设置示例和独立看板原型。原型用打包后的 React 组件验证卡片移动和编辑。Settings、Dashboard、Kanban 等页面模板由 #4 跟进。Magpie UI 采用 MIT 许可证。 [页面模板](https://github.com/ren2019/magpie-ui/issues/4) · [接入原型](examples/taskcafe/) · [许可证](LICENSE) · [项目交接文档](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
+当前代码包含组件目录、外观设置示例和独立看板原型。原型用打包后的 React 组件验证卡片移动和编辑。Magpie UI 采用 MIT 许可证。 [页面模板](https://github.com/ren2019/magpie-ui/issues/4) · [接入原型](examples/taskcafe/) · [许可证](LICENSE) · [项目交接文档](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
 
 ## 致谢
 

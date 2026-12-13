@@ -8,7 +8,8 @@ import {
   Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
   Input, Typography,
 } from "@magpie-ui/react";
-import { componentGroups, components } from "./content/catalog";
+import { catalogEntries, catalogGroups, componentGroups, components } from "./content/catalog";
+import { blockDocs } from "./content/blocks";
 import { componentImport, componentMarkdownPath } from "./content/catalog-entry";
 import type { CatalogExample } from "./content/catalog-entry";
 import { getExamplePreview } from "./content/example-preview";
@@ -19,8 +20,8 @@ const repositoryUrl = "https://github.com/ren2019/magpie-ui";
 
 function currentPage() {
   const slug = window.location.hash.replace(/^#\/?/, "");
-  if (slug === "components") return slug;
-  return components.find((component) => component.slug === slug)?.slug ?? "appearance";
+  if (slug === "components" || slug === "blocks") return slug;
+  return catalogEntries.find((component) => component.slug === slug)?.slug ?? "appearance";
 }
 
 export function Catalog() {
@@ -31,13 +32,13 @@ export function Catalog() {
   const sidebar = useRef<HTMLElement>(null);
   const main = useRef<HTMLElement>(null);
   const preferences = useSyncExternalStore(catalogTheme.subscribe, catalogTheme.getSnapshot);
-  const component = components.find(({ slug }) => slug === page);
+  const component = catalogEntries.find(({ slug }) => slug === page);
   const query = search.trim().toLowerCase();
-  const navGroups = componentGroups.map(({ title, entries }) => ({
+  const navGroups = catalogGroups.map(({ title, entries }) => ({
     title,
     entries: entries.filter(({ name }) => name.toLowerCase().includes(query)),
   })).filter(({ entries }) => entries.length > 0);
-  const title = component?.name ?? (page === "components" ? "Components" : "Appearance");
+  const title = component?.name ?? (page === "components" ? "Components" : page === "blocks" ? "Blocks" : "Appearance");
 
   useEffect(() => {
     function navigate() {
@@ -114,8 +115,8 @@ export function Catalog() {
               <Input
                 ref={searchInput}
                 value={search}
-                placeholder="Find a component..."
-                aria-label="Find a component"
+                placeholder="Search catalog"
+                aria-label="Find components or blocks"
                 onChange={(event) => setSearch(event.currentTarget.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") setSearch("");
@@ -136,13 +137,16 @@ export function Catalog() {
                 <a className="sidebar-link" href="#/appearance" aria-current={page === "appearance" ? "page" : undefined} onClick={() => setNavOpen(false)}>
                   <Palette size={16} /> Appearance
                 </a>
+                <a className="sidebar-link" href="#/blocks" aria-current={page === "blocks" ? "page" : undefined} onClick={() => setNavOpen(false)}>
+                  <BookOpen size={16} /> Blocks
+                </a>
                 <a className="sidebar-link" href="./llms.txt"><FileText size={16} /> Agent docs</a>
               </div>
               <div className="nav-group">
                 <a className="nav-group-link" href="#/components" aria-current={page === "components" ? "page" : undefined} onClick={() => setNavOpen(false)}>
                   Components <ChevronRight size={13} />
                 </a>
-                {navGroups.length === 0 && <p className="no-results" role="status">No matching components.</p>}
+                {navGroups.length === 0 && <p className="no-results" role="status">No matching entries.</p>}
               </div>
               {navGroups.map(({ title, entries }) => (
                 <div className="nav-group" key={title}>
@@ -163,6 +167,17 @@ export function Catalog() {
             <>
               <Appearance preferences={preferences} onChange={catalogTheme.update} />
               <FeaturedComponents />
+            </>
+          )}
+          {page === "blocks" && (
+            <>
+              <div className="page-intro"><div><Typography variant="h1">Blocks</Typography>
+                <p>Start with a complete view. Replace the example data and connect actions to your app.</p>
+              </div></div>
+              <div className="component-grid">
+                {blockDocs.map(({ slug, name, icon: Icon, description }) =>
+                  <ComponentLink key={slug} slug={slug} name={name} icon={<Icon size={19} />} description={description} />)}
+              </div>
             </>
           )}
           {page === "components" && (
@@ -214,7 +229,9 @@ function ComponentPage({ component }: { component: (typeof components)[number] }
     <div className="component-doc">
       <div className="page-intro component-intro">
         <div><Typography variant="h1">{name}</Typography><p>{description}</p></div>
-        <a className="back-link" href="#/components"><ArrowLeft size={15} /> All components</a>
+        {slug.startsWith("blocks/") ?
+          <a className="back-link" href="#/blocks"><ArrowLeft size={15} /> All blocks</a> :
+          <a className="back-link" href="#/components"><ArrowLeft size={15} /> All components</a>}
       </div>
       <div className="component-import">
         <span>Import</span>

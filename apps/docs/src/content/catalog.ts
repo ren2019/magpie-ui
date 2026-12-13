@@ -1,3 +1,4 @@
+import { blockDocs } from "./blocks.ts";
 import { foundationDocs } from "./components.ts";
 import { contentDocs } from "./content.ts";
 import { dataDocs } from "./data.ts";
@@ -13,3 +14,6 @@ export const componentGroups = [
 ];
 
 export const components = componentGroups.flatMap(({ entries }) => entries);
+
+export const catalogGroups = [...componentGroups, { title: "Blocks", entries: blockDocs }];
+export const catalogEntries = [...components, ...blockDocs];

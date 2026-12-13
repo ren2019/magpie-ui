@@ -76,6 +76,26 @@ Run `pnpm dev` in your app and open the URL printed by Vite. Click both buttons.
 
 Your app owns stored preferences. To keep system mode in sync, listen for changes to the color scheme and reduced motion media queries and reapply the theme. Use semantic CSS variables such as `--background`, `--foreground`, and `--border` in your own layouts.
 
+## Compose a page
+
+Starting with 0.2.0, the `@magpie-ui/react/blocks` entry point exports 11 page templates. They use the same stylesheet and theme as the components. Add this example to the app and render `<Workspace />` inside the root. The host chooses the active section and can persist it or sync it with the URL.
+
+```tsx
+import { useState } from "react";
+import { SidebarBlock } from "@magpie-ui/react/blocks";
+
+function Workspace() {
+  const [active, setActive] = useState("today");
+  return <SidebarBlock title="Workspace" activeId={active} onNavigate={setActive}
+    items={[
+      { id: "today", label: "Today", content: "Review the release notes." },
+      { id: "archive", label: "Archive", content: "No archived notes." },
+    ]} />;
+}
+```
+
+Open **Blocks** in the catalog for Settings, Sidebar, Dashboard, Data Table, List / Detail, Catalog, Form, Login / Signup, Kanban Board, Table / Cards / Board and Trace / Log Viewer. Each page includes a runnable example, source and a table of inputs and actions. The host supplies data, authentication, persistence and any redaction needed before displaying logs.
+
 ## Find a component
 
 Open **Agent docs** in the component catalog or request `llms.txt` from the catalog's base URL. Follow a component link for exact Magpie UI imports, props, and examples. You can also open **Markdown** beside the import on any component page.

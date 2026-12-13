@@ -44,6 +44,14 @@ pnpm dev
 
 Open the URL printed by Vite. In **Appearance**, switch between **Light** and **Dark**, then pick an accent color. The catalog and its component previews update together. Reload to see your settings persist.
 
+## Start with a page
+
+Open **Blocks** in the catalog to try 11 page templates. Select a task in **Table / Cards / Board**, apply a filter, then switch views. The same records stay selected. Use **View code** to copy the working example and replace its data and callbacks. Your app controls persistence and workflow rules.
+
+```tsx
+import { SettingsBlock, KanbanBlock, RecordViewsBlock } from "@magpie-ui/react/blocks";
+```
+
 ## Try the components
 
 The catalog includes 66 components and 79 runnable examples. Each component page shows its package import, interactive examples, and API reference. Open **View code** to copy the example you just tried, or open **Agent docs** in the sidebar for the same references in Markdown.
@@ -60,7 +68,7 @@ Open **Trace** and expand the failed step to read its details. Click **Retry arc
 
 ## Project status
 
-The component catalog, Appearance example, and standalone board prototype are available in this checkout. The prototype exercises card moves and editing with the packaged React components. Settings, Dashboard, Kanban, and other page Blocks are tracked in #4. Magpie UI is MIT licensed. [Page Blocks](https://github.com/ren2019/magpie-ui/issues/4) · [Consumer prototype](examples/taskcafe/) · [License](LICENSE) · [Project handoff (Chinese)](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
+The component catalog, Appearance example, and standalone board prototype are available in this checkout. The prototype exercises card moves and editing with the packaged React components. Magpie UI is MIT licensed. [Page Blocks](https://github.com/ren2019/magpie-ui/issues/4) · [Consumer prototype](examples/taskcafe/) · [License](LICENSE) · [Project handoff (Chinese)](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
 
 ## Credits
 

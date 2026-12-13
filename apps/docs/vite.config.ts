@@ -8,6 +8,7 @@ export default defineConfig(({ command, isPreview }) => ({
   base: "./",
   resolve: command === "serve" && !isPreview
     ? { alias: [
+        { find: /^@magpie-ui\/react\/blocks$/, replacement: fileURLToPath(new URL("../../src/blocks/index.ts", import.meta.url)) },
         { find: /^@magpie-ui\/react$/, replacement: fileURLToPath(new URL("../../src/index.ts", import.meta.url)) },
         { find: /^@magpie-ui\/react\/theme$/, replacement: fileURLToPath(new URL("../../src/theme/index.ts", import.meta.url)) },
       ] }

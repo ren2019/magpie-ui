@@ -92,6 +92,13 @@ try {
   }
   const installed = JSON.parse(readFileSync(join(clean, "node_modules", pkg.name, "package.json"), "utf8"));
   assert.equal(installed.version, version);
+  if (mode !== "registry") {
+    // Compile the actual catalog examples against the shipped type declarations.
+    cpSync("apps/docs/src/examples/components/blocks", join(clean, "src/blocks"), { recursive: true });
+    run(clean, "node", "--input-type=module", "-e",
+      'import * as blocks from "@magpie-ui/react/blocks";' +
+      'if (Object.keys(blocks).length < 11) throw new Error("Missing block exports");');
+  }
   run(clean, "npm", "run", "build");
   await exerciseBoard();
   console.log("Verified", mode, pkg.name, installed.version);

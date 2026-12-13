@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import * as blocks from "@magpie-ui/react/blocks";
 import * as magpie from "@magpie-ui/react";
 import packageInfo from "../../package.json" with { type: "json" };
-import { components } from "../../apps/docs/src/content/catalog";
+import { catalogEntries } from "../../apps/docs/src/content/catalog";
 
 test("publishes every component and runnable example as text", async ({ request, page }) => {
   const home = await request.get("/");
@@ -14,22 +15,23 @@ test("publishes every component and runnable example as text", async ({ request,
   const indexText = await index.text();
   expect(indexText).toContain(`${packageInfo.name} ${packageInfo.version}`);
   const links = [...indexText.matchAll(/\]\(\.\/([^)]+)\)/g)].map(([, path]) => path);
-  expect(links).toEqual(["quick-start.md", ...components.map(({ slug }) => `components/${slug}.md`)]);
+  expect(links).toEqual(["quick-start.md", ...catalogEntries.map(({ slug }) => slug.startsWith("blocks/") ? `${slug}.md` : `components/${slug}.md`)]);
 
   const guide = await request.get("/quick-start.md");
   await expect(guide).toBeOK();
   const guideSource = await readFile(new URL("../../docs/quick-start.md", import.meta.url), "utf8");
   expect(await guide.text()).toBe(guideSource);
 
-  await Promise.all(components.map(async ({ slug, name, symbol = name, examples, api }) => {
-    const response = await request.get(`/components/${slug}.md`);
+  await Promise.all(catalogEntries.map(async ({ slug, name, symbol = name, examples, api }) => {
+    const block = slug.startsWith("blocks/");
+    const response = await request.get(block ? `/${slug}.md` : `/components/${slug}.md`);
     await expect(response).toBeOK();
     expect(response.headers()["content-type"]).toMatch(/^text\/(markdown|plain)/);
-    expect(Object.hasOwn(magpie, symbol)).toBe(true);
+    expect(Object.hasOwn(block ? blocks : magpie, symbol)).toBe(true);
     const markdown = await response.text();
     expect(markdown).toMatch(/^# /);
     expect(markdown).toContain(`# ${name}\n`);
-    expect(markdown).toContain(`import { ${symbol} } from "@magpie-ui/react";`);
+    expect(markdown).toContain(`import { ${symbol} } from "@magpie-ui/react${block ? "/blocks" : ""}";`);
     expect(markdown).toContain("## API reference");
     expect(markdown).toContain(`| ${api.columns.join(" | ")} |`);
     for (const { id } of examples) {
