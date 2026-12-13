@@ -4,7 +4,9 @@
 
 在独立仓库里，把 Magpie 的外观、图标、通用控件和页面模板做成可供其他项目接入的 UI 组件库。保持桌面应用风格，并完整实现运行时换色。用户明确要求以 **shadcn/ui 的官方 Components 为完整性基线，沿用已有组件名称**。整页组合使用 **Blocks**，包括分栏设置页、数据表、看板和同一数据的多视图切换。
 
-当前完成的是上游源码盘点和范围对照。这个仓库从交接文档起步。框架、打包和分发方式、公开项目的许可证均待定。下面的覆盖状态按源码判断，接手后以实际行为复核。
+项目采用 React 19、TypeScript 和 MIT 许可证，通过 npm 分发 [`@magpie-ui/react`](https://www.npmjs.com/package/@magpie-ui/react)。组件目录包含 66 个组件和 11 个 Blocks。页面模板从 `@magpie-ui/react/blocks` 导入。接入方式见[快速开始](docs/quick-start.md)，维护者发布流程见[发布指南](docs/releasing.md)。
+
+下表保留最初的上游源码盘点，记录设计参考和范围划分。当前实现及交互示例见[组件目录源码](apps/docs/src/examples/components/)。
 
 ## 固定参考
 
@@ -50,7 +52,7 @@
 | Table / Cards / Board | 提炼视图切换，再做同一数据的表格、卡片、看板视图，共用搜索、筛选和选中项。 [上下文地图／网格](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/context.js#L903-L932) · [按请求／按值](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/plugins/redact/page.js#L514-L533) |
 | Trace / Log Viewer | 保留少数特色。Routing 提供实时路径和执行步骤，Gateway 提供答复／事件／原文切换，Masking 提供前后对照。 [Routing 步骤](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/plugins/routing/client.js#L3837) · [Gateway 响应](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/plugins/gateway/client.js#L1222-L1295) · [Masking 对照](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/plugins/redact/page.js#L983-L1015) |
 
-## 接手顺序与验收
+## 初始实施顺序与验收范围
 
 1. 在本仓库决定支持的前端环境、组件交付方式以及主题接口。用选项菜单、对话框和分栏设置页跑通首个切片。组件目录站默认使用英文，提供可交互预览、用法与主题切换。整站风格和页面组合参考 Magpie。
 2. 用组件目录的预览与用法逐项核对 Components 表中的 66 项，包括适用的主题状态、键盘和焦点行为。自动化检查集中在主题联动、弹层焦点和表格筛选与选择等共享行为。

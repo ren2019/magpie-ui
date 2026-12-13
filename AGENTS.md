@@ -6,7 +6,7 @@ Use English as the default for the component catalog, UI copy, public docs, and 
 
 ## Components and documentation
 
-- Public component exports live in `src/index.ts`. Theme helpers live in `src/theme/index.ts`. See [Quick start](docs/quick-start.md) for consumer imports and setup.
+- Public component exports live in `src/index.ts`, page Blocks in `src/blocks/index.ts` and theme helpers in `src/theme/index.ts`. See [Quick start](docs/quick-start.md) for consumer imports and setup and [Releasing](docs/releasing.md) for package checks and publication.
 - When changing a public API or example, update its entry in `apps/docs/src/content/` and its runnable example in `apps/docs/src/examples/components/`. The catalog and generated Markdown use those files.
 - Run `pnpm typecheck` and `pnpm test` after a component or catalog change. The tests use the production catalog and its generated documentation.
 
