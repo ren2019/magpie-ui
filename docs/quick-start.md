@@ -1,6 +1,6 @@
 # Quick start
 
-Install the Magpie UI preview in a React 19 app and switch between light and dark appearance. Use Node.js 22.12 or later and pnpm 10.
+Install Magpie UI in a React 19 app and switch between light and dark appearance. Use Node.js 22.12 or later and pnpm 10.
 
 ## Install in your app
 
@@ -11,27 +11,39 @@ pnpm create vite magpie-quick-start --template react-ts --no-interactive
 cd magpie-quick-start
 ```
 
-### Build a tarball from source
-
-If you already have the preview tarball, skip to the install step. Otherwise, run these commands from the Magpie UI repository root and note the path printed by `pnpm pack`.
+From your app directory, install [Magpie UI from npm](https://www.npmjs.com/package/@magpie-ui/react). React and React DOM are peer dependencies. If your app already uses React 19, you can omit them from the command.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build:library
-pnpm pack
+pnpm add @magpie-ui/react react@19 react-dom@19
+# or
+npm install @magpie-ui/react react@19 react-dom@19
 ```
 
-### Install the tarball
+### Moving from the local preview
 
-Run the install command from your app directory. Use the path to your tarball.
+If your app uses a `file:` dependency for the preview, remove it first so the lockfile drops the local archive's integrity hash. Then install the registry version and commit both the manifest and the updated lockfile.
 
 ```sh
-pnpm add /path/to/magpie-ui-react-0.1.0.tgz react@19 react-dom@19
+pnpm remove @magpie-ui/react
+pnpm add @magpie-ui/react@0.1.0
 ```
+
+Check that the dependency no longer points to a `.tgz` file. Run `pnpm install --frozen-lockfile` and `pnpm build` in a clean checkout before deleting the old archive.
 
 ## Render your first components
 
-In the Vite app, replace `src/main.tsx` with the example below. Import the stylesheet once in your app entry point and apply the theme to the document before rendering.
+Magpie UI supplies theme variables. Your app sets the page colors. Replace `src/index.css` in the Vite app with the following styles.
+
+```css
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+```
+
+Replace `src/main.tsx` with the example below. Import the component stylesheet once, then your app styles. Apply the theme before rendering.
 
 ```tsx
 import { createRoot } from "react-dom/client";
@@ -39,6 +51,7 @@ import { Button } from "@magpie-ui/react";
 import { applyTheme, parseThemePreferences } from "@magpie-ui/react/theme";
 import type { ThemeMode } from "@magpie-ui/react/theme";
 import "@magpie-ui/react/styles.css";
+import "./index.css";
 
 function setMode(mode: ThemeMode) {
 	applyTheme(document.documentElement, parseThemePreferences({ mode }), {

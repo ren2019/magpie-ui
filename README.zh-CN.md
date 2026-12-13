@@ -6,6 +6,18 @@ Magpie UI 把 yetone 创作的 Magpie 桌面应用风格带到设置页、项目
 
 [试试组件目录](#运行组件目录) · [接入 React 项目](docs/quick-start.md) · [English](README.md)
 
+## 接入 React 项目
+
+在 React 19 项目目录，用 npm 或 pnpm 安装 [`@magpie-ui/react`](https://www.npmjs.com/package/@magpie-ui/react)。
+
+```sh
+npm install @magpie-ui/react
+# 或者
+pnpm add @magpie-ui/react
+```
+
+在项目入口导入一次 `@magpie-ui/react/styles.css`，并用 Magpie 的主题方法在首屏渲染前应用偏好。数据、回调和保存方式由接入项目决定。 [快速开始（英文）](docs/quick-start.md) · [软件包和主题接口](docs/adr/0001-react-package-and-host-theming.md)
+
 ![浅色 Data Table 示例，显示两个选中的项目、搜索框和分页控件](docs/screenshots/data-table.png)
 
 在组件目录里切换浅色和深色，再挑一个喜欢的强调色。主要按钮和复选框会一起换色。
@@ -45,24 +57,6 @@ pnpm dev
 打开 **Trace**，展开失败步骤看详情，再点 **Retry archive** 查看状态更新。可以搭配 `CodeBlock` 显示输出，用 `MessageScroller` 和 `Attachment` 组织对话与文件，在任务需要补充信息时用 `Questionnaire` 提问。
 
 ![深色 Trace 示例，显示已完成、失败和排队中的步骤，失败详情已展开，下方有重试按钮](docs/screenshots/trace.png)
-
-## 接入 React 项目
-
-在 Magpie UI 仓库根目录生成预览版安装包。
-
-```sh
-pnpm install --frozen-lockfile
-pnpm build:library
-pnpm pack
-```
-
-在 React 19 项目目录安装已有的 `.tgz`，或使用 `pnpm pack` 输出的文件路径。
-
-```sh
-pnpm add /path/to/magpie-ui-react-0.1.0.tgz
-```
-
-在项目入口导入一次 `@magpie-ui/react/styles.css`，并用 Magpie 的主题方法在首屏渲染前应用偏好。数据、回调和保存方式由接入项目决定。 [快速开始（英文）](docs/quick-start.md) · [软件包和主题接口](docs/adr/0001-react-package-and-host-theming.md)
 
 ## 项目状态
 

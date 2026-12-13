@@ -4,16 +4,13 @@ This standalone prototype exercises two Taskcafe-style flows with sample data an
 
 ## Run the prototype
 
-Use Node.js 22.12 or later and pnpm 10. From the root of a Magpie UI checkout, build the preview and install it in a copy of this example outside the library workspace.
+Use Node.js 22.12 or later and pnpm 10. From the repository root, copy this example outside the workspace so it uses the published npm package.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build:library
 prototype_dir="$(mktemp -d)"
 cp -R examples/taskcafe/. "$prototype_dir/"
-pnpm pack --pack-destination "$prototype_dir"
 cd "$prototype_dir"
-pnpm add ./magpie-ui-react-0.1.0.tgz
+pnpm install
 pnpm build
 pnpm preview
 ```

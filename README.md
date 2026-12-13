@@ -6,6 +6,18 @@ Magpie UI brings the look of yetone's Magpie desktop app to settings pages, proj
 
 [Try the catalog](#run-the-catalog) · [Use it in a React app](docs/quick-start.md) · [简体中文](README.zh-CN.md)
 
+## Use Magpie UI in your app
+
+In your React 19 app, install [`@magpie-ui/react` from npm](https://www.npmjs.com/package/@magpie-ui/react) with your package manager.
+
+```sh
+npm install @magpie-ui/react
+# or
+pnpm add @magpie-ui/react
+```
+
+Import `@magpie-ui/react/styles.css` once in your app entry point. Use Magpie's theme helpers to apply preferences before the first render. Your app supplies the data and callbacks and decides how to store them. [Quick start](docs/quick-start.md) · [Package and theme reference](docs/adr/0001-react-package-and-host-theming.md)
+
 ![Data Table in light mode with two projects selected, a search field, and pagination](docs/screenshots/data-table.png)
 
 Try the catalog in light or dark, then pick a different accent color. Watch the primary buttons and checkboxes take on the new color.
@@ -45,24 +57,6 @@ Search for **Data Table** in the sidebar. Select **Atlas**, filter for **Studio*
 Open **Trace** and expand the failed step to read its details. Click **Retry archive** to see the run update. Pair Trace with `CodeBlock` for output, `MessageScroller` and `Attachment` for conversation, and `Questionnaire` when a task needs an answer.
 
 ![Trace in dark mode with complete, error, and queued steps, expanded error details, and a retry button](docs/screenshots/trace.png)
-
-## Use Magpie UI in your app
-
-Build the preview tarball from your Magpie UI checkout.
-
-```sh
-pnpm install --frozen-lockfile
-pnpm build:library
-pnpm pack
-```
-
-In your React 19 app directory, install the tarball you already have or use the path printed by `pnpm pack`.
-
-```sh
-pnpm add /path/to/magpie-ui-react-0.1.0.tgz
-```
-
-Import `@magpie-ui/react/styles.css` once in your app entry point. Use Magpie's theme helpers to apply preferences before the first render. Your app supplies the data and callbacks and decides how to store them. [Quick start](docs/quick-start.md) · [Package and theme reference](docs/adr/0001-react-package-and-host-theming.md)
 
 ## Project status
 
