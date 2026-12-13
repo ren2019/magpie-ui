@@ -4,3 +4,10 @@ test-results/
 playwright-report/
 .DS_Store
 .release/
+
+# Local notes, environment files and package archives
+/HANDOFF.md
+.env
+.env.*
+!.env.example
+*.tgz

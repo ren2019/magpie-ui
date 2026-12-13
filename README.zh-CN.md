@@ -68,7 +68,11 @@ import { SettingsBlock, KanbanBlock, RecordViewsBlock } from "@magpie-ui/react/b
 
 ## 项目状态
 
-当前代码包含组件目录、外观设置示例和独立看板原型。原型用打包后的 React 组件验证卡片移动和编辑。Magpie UI 采用 MIT 许可证。 [页面模板](https://github.com/ren2019/magpie-ui/issues/4) · [接入原型](examples/taskcafe/) · [许可证](LICENSE) · [项目交接文档](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
+当前代码包含组件目录、外观设置示例和独立看板原型。原型用打包后的 React 组件验证卡片移动和编辑。Magpie UI 采用 MIT 许可证。 [页面模板](https://github.com/ren2019/magpie-ui/issues/4) · [接入原型](examples/taskcafe/) · [许可证](LICENSE)
+
+## 参与贡献
+
+[报告问题或提出建议](https://github.com/ren2019/magpie-ui/issues/new/choose) · [提交 Pull Request](CONTRIBUTING.md) · [私密报告安全漏洞](https://github.com/ren2019/magpie-ui/security/advisories/new)
 
 ## 致谢
 

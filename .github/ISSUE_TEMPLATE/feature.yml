@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a new capability or an improvement.
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use sample data and remove private details.
+        [Report vulnerabilities privately](https://github.com/ren2019/magpie-ui/security/advisories/new).
+  - type: textarea
+    attributes:
+      label: Use case
+      description: What are you trying to do, and where do the current components fall short?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed behavior
+      description: A short example or a description of your current workaround helps.

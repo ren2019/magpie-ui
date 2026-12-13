@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a problem with a component, Block, theme or the catalog.
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use sample data and remove private details.
+        [Report vulnerabilities privately](https://github.com/ren2019/magpie-ui/security/advisories/new).
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Give the smallest example or a sequence of steps in the catalog.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Environment
+      description: Include the Magpie UI version or commit, React version, browser and OS if relevant.

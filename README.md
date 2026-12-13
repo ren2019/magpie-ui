@@ -68,7 +68,11 @@ Open **Trace** and expand the failed step to read its details. Click **Retry arc
 
 ## Project status
 
-The component catalog, Appearance example, and standalone board prototype are available in this checkout. The prototype exercises card moves and editing with the packaged React components. Magpie UI is MIT licensed. [Page Blocks](https://github.com/ren2019/magpie-ui/issues/4) · [Consumer prototype](examples/taskcafe/) · [License](LICENSE) · [Project handoff (Chinese)](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md)
+The component catalog, Appearance example, and standalone board prototype are available in this checkout. The prototype exercises card moves and editing with the packaged React components. Magpie UI is MIT licensed. [Page Blocks](https://github.com/ren2019/magpie-ui/issues/4) · [Consumer prototype](examples/taskcafe/) · [License](LICENSE)
+
+## Contributing
+
+[Report a bug or suggest a feature](https://github.com/ren2019/magpie-ui/issues/new/choose) · [Submit a pull request](https://github.com/ren2019/magpie-ui/blob/main/CONTRIBUTING.md) · [Report a vulnerability privately](https://github.com/ren2019/magpie-ui/security/advisories/new)
 
 ## Credits
 

@@ -19,7 +19,7 @@ The library lives in `src/`. The catalog and its example data live in `apps/docs
 
 ## Page templates
 
-Blocks live in `src/blocks/` and compose the public React components. Each example owns its mock data. The page layouts and examples are original to Magpie UI and follow the [Magpie design references](https://github.com/ren2019/magpie-ui/blob/main/HANDOFF.md#blocks). The catalog uses Lucide navigation icons. Blocks include no third-party brand artwork.
+Blocks live in `src/blocks/` and compose the public React components. Each example owns its mock data. The page layouts and examples are original to Magpie UI and draw on Magpie’s [settings](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/app.js#L20136-L20175) and [usage dashboard](https://github.com/yetone/magpie/blob/v0.1.4838/internal/gui/assets/plugins/usage/client.js). See the [runnable Block examples](https://github.com/ren2019/magpie-ui/tree/main/apps/docs/src/examples/components/blocks) for data and callback wiring. The catalog uses Lucide navigation icons. Blocks include no third-party brand artwork.
 
 ## Theme ownership
 
